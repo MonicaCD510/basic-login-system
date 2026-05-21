@@ -27,7 +27,10 @@ router.post("/register", async (req, res) => {
       email: user.email,
     });
   } catch (error) {
-    res.status(500).json({ message: "Registration failed." });
+    res.status(500).json({
+      message: "Registration failed.",
+      error: error.message,
+    });
   }
 });
 
@@ -39,13 +42,17 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne({ email });
 
     if (!user) {
-      return res.status(400).json({ message: "Incorrect email or password." });
+      return res.status(400).json({
+        message: "Incorrect email or password.",
+      });
     }
 
     const passwordIsCorrect = await user.isCorrectPassword(password);
 
     if (!passwordIsCorrect) {
-      return res.status(400).json({ message: "Incorrect email or password." });
+      return res.status(400).json({
+        message: "Incorrect email or password.",
+      });
     }
 
     const token = jwt.sign(
@@ -66,7 +73,10 @@ router.post("/login", async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ message: "Login failed." });
+    res.status(500).json({
+      message: "Login failed.",
+      error: error.message,
+    });
   }
 });
 
