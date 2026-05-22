@@ -10,10 +10,10 @@ const userRoutes = require("./routes/userRoutes");
 
 app.use("/api/users", userRoutes);
 
-//mongoose
-  //.connect(process.env.MONGO_URI)
-  //.then(() => console.log("MongoDB connected"))
-  //.catch((error) => console.log(error));
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((error) => console.log(error));
 
 app.get("/", (req, res) => {
   res.send("Basic Login System API Running");
